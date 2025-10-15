@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ev tapsiriqi 09-10-2025</title>
+</head>
+
+<body>
+  <div>
+    <h1>00:00:00</h1>
+    <button onclick="knopka()">Start</button>
+  </div>
+
+  <script>
+    const display = document.querySelector("h1");
+    const ss1 = document.querySelector("button");
+    let sec = 0;
+    let min = 0;
+    let h = 0;
+    let interval = null;
+
+    function knopka() {
+      if (interval === null) { // işləmirsə - START
+        interval = setInterval(() => {
+          sec++;
+          if (sec === 60) {
+            min++;
+            sec = 0;
+          }
+          if (min === 60) {
+            h++;
+            min = 0;
+          }
+          display.innerHTML = `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+        }, 1);
+        ss1.textContent = "Stop";
+      } else { // işləyirsə - STOP
+        clearInterval(interval);
+        interval = null;
+        ss1.textContent = "Start";
+      }
+    }
+  </script>
+</body>
+
+</html>
